@@ -21,6 +21,12 @@ app.mount("/static", StaticFiles(directory=os.path.join(Path(__file__).parent,
 
 # In-memory activity database
 activities = {
+    "Basketball Team": {"description": "Play basketball", "schedule": "Mondays 4pm", "max_participants": 15, "participants": []},
+    "Soccer Club": {"description": "Play soccer", "schedule": "Tuesdays 4pm", "max_participants": 20, "participants": []},
+    "Art Club": {"description": "Create art", "schedule": "Wednesdays 3pm", "max_participants": 15, "participants": []},
+    "Drama Club": {"description": "Perform plays", "schedule": "Thursdays 3pm", "max_participants": 20, "participants": []},
+    "Math Club": {"description": "Solve math", "schedule": "Fridays 3pm", "max_participants": 15, "participants": []},
+    "Science Club": {"description": "Explore science", "schedule": "Mondays 3pm", "max_participants": 15, "participants": []},
     "Chess Club": {
         "description": "Learn strategies and compete in chess tournaments",
         "schedule": "Fridays, 3:30 PM - 5:00 PM",
@@ -62,6 +68,9 @@ def signup_for_activity(activity_name: str, email: str):
     # Get the specific activity
     activity = activities[activity_name]
 
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student is already signed up for this activity")
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
